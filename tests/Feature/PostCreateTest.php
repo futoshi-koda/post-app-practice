@@ -60,10 +60,11 @@ class PostCreateTest extends TestCase
             'category_id' => $this->category->id,
             'title' => $title,
             'content' => '既存の本文',
+            'published_at' => now(),
         ]);
 
         // created_at は $fillable にないので、forceFill で並びの検証用に固定する
-        $post->forceFill(['created_at' => $createdAt, 'updated_at' => $createdAt])->save();
+        $post->forceFill(['created_at' => $createdAt, 'updated_at' => $createdAt, 'published_at' => $createdAt])->save();
 
         return $post;
     }

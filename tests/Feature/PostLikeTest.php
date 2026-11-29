@@ -42,6 +42,7 @@ class PostLikeTest extends TestCase
             'category_id' => ($category ?? Category::first())->id,
             'title' => $title,
             'content' => '本文',
+            'published_at' => now(),
         ]);
     }
 
@@ -282,7 +283,7 @@ class PostLikeTest extends TestCase
     public function test_いいねを付け外ししてもポストは編集済みにならない(): void
     {
         $past = now()->subHour();
-        $this->post->forceFill(['created_at' => $past, 'updated_at' => $past])->save();
+        $this->post->forceFill(['created_at' => $past, 'updated_at' => $past, 'published_at' => $past])->save();
 
         $this->actingAs($this->me)->post(route('posts.like', $this->post));
         $this->actingAs($this->me)->post(route('posts.unlike', $this->post));
@@ -299,7 +300,7 @@ class PostLikeTest extends TestCase
     public function test_いいねがあっても編集済みの目印は今までどおり出る(): void
     {
         $past = now()->subHour();
-        $this->post->forceFill(['created_at' => $past, 'updated_at' => $past])->save();
+        $this->post->forceFill(['created_at' => $past, 'updated_at' => $past, 'published_at' => $past])->save();
         $this->like($this->me);
 
         $this->actingAs($this->author)->put(route('posts.update', $this->post), [

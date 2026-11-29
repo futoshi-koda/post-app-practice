@@ -95,11 +95,44 @@ class DatabaseSeeder extends Seeder
                 'content' => $content,
                 'created_at' => now()->subHours($hoursAgo),
                 'updated_at' => now()->subHours($hoursAgo),
+                // 公開した日時。ここに入れたポストは公開済み（null なら下書き）
+                'published_at' => now()->subHours($hoursAgo),
             ]);
 
             $post->tags()->attach(
                 collect($postTags[$index] ?? [])->map(fn ($name) => $tags[$name]->id)->all()
             );
+        }
+
+        // 下書き（書いた本人だけが見られる）。練習用の 2 アカウントに 3 件ずつ:
+        // ①全項目入り（タグ付き） ②タイトルだけ ③完全に空。[トピック, タイトル, 本文, タグ名, 何分前に保存したか]
+        $drafts = [
+            [$haruka, [
+                [$tech, 'バリデーションの整理メモ', 'FormRequest に分けるかどうか、画面が増えたら決める。まだ迷っている。', ['学び', 'つまずき'], 120],
+                [null, '書きかけのタイトル', null, [], 60],
+                [null, null, null, [], 30],
+            ]],
+            [$daichi, [
+                [$etc, 'ラーメン屋めぐり', '次の週末に行きたいお店を書き出しておく。', ['おすすめ'], 150],
+                [null, '今週の振り返り（仮）', null, [], 90],
+                [null, null, null, [], 45],
+            ]],
+        ];
+
+        foreach ($drafts as [$user, $items]) {
+            foreach ($items as [$category, $title, $content, $tagNames, $minutesAgo]) {
+                $draft = Post::create([
+                    'user_id' => $user->id,
+                    'category_id' => $category?->id,
+                    'title' => $title,
+                    'content' => $content,
+                    'published_at' => null,
+                    'created_at' => now()->subMinutes($minutesAgo),
+                    'updated_at' => now()->subMinutes($minutesAgo),
+                ]);
+
+                $draft->tags()->attach(collect($tagNames)->map(fn ($name) => $tags[$name]->id)->all());
+            }
         }
     }
 }

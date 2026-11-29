@@ -14,6 +14,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
     // create は {post} より前に定義する（後ろだと "create" がポストの ID と解釈されて 404 になる）
     Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
+    // drafts も {post} より前に定義する（後ろだと "drafts" がポストの ID と解釈されて 404 になる）
+    Route::get('/posts/drafts', [PostController::class, 'drafts'])->name('posts.drafts');
     Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
     Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
     Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');

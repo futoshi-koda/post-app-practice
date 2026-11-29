@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,15 +18,37 @@ class Post extends Model
         'category_id',
         'title',
         'content',
+        'published_at',
+    ];
+
+    protected $casts = [
+        'published_at' => 'datetime',
     ];
 
     /**
-     * 一度でも編集されたか。列は持たず、更新日時が作成日時より後かどうかで判断する。
-     * （リプライの追加ではポストの updated_at は動かない）
+     * 公開済みのポストだけ（下書きを除く）。タイムラインや詳細画面はこれだけを対象にする。
+     */
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->whereNotNull('published_at');
+    }
+
+    /**
+     * 下書きか。published_at が null のポストが下書き。
+     */
+    public function isDraft(): bool
+    {
+        return $this->published_at === null;
+    }
+
+    /**
+     * 一度でも編集されたか。列は持たず、更新日時が公開日時より後かどうかで判断する。
+     * 公開するときは published_at と updated_at を同じ値にするので、公開した直後は「編集済み」にならない。
+     * （リプライの追加ではポストの updated_at は動かない。下書きは公開前なので編集済みにしない）
      */
     public function isEdited(): bool
     {
-        return $this->updated_at->gt($this->created_at);
+        return ! $this->isDraft() && $this->updated_at->gt($this->published_at);
     }
 
     public function user(): BelongsTo

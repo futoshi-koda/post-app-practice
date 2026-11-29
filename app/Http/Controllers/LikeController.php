@@ -12,6 +12,9 @@ class LikeController extends Controller
      */
     public function store(Request $request, Post $post)
     {
+        // 下書きは公開前なので、本人でもいいねの対象にならない
+        abort_if($post->isDraft(), 404);
+
         $post->likes()->syncWithoutDetaching([$request->user()->id]);
 
         return redirect()->route('posts.index');
@@ -22,6 +25,8 @@ class LikeController extends Controller
      */
     public function destroy(Request $request, Post $post)
     {
+        abort_if($post->isDraft(), 404);
+
         $post->likes()->detach($request->user()->id);
 
         return redirect()->route('posts.index');

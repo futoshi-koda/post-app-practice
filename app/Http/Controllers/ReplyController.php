@@ -13,6 +13,9 @@ class ReplyController extends Controller
 
     public function store(Request $request, Post $post)
     {
+        // 下書きは公開前なので、本人でもリプライの対象にならない
+        abort_if($post->isDraft(), 404);
+
         $validated = $this->validateContent($request);
 
         $post->replies()->create($validated + ['user_id' => $request->user()->id]);

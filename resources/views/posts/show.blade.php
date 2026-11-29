@@ -46,7 +46,7 @@
                 <div class="post-body">
                     <div class="post-head">
                         <span class="name">{{ $post->user->name }}</span>
-                        <span class="time">{{ $post->created_at->format('n月j日 H:i') }}</span>
+                        <span class="time">{{ $post->published_at->format('n月j日 H:i') }}</span>
                         <span class="topic" style="background: {{ $tBg }}; color: {{ $tFg }};">{{ $post->category->name }}</span>
                     </div>
                     <p class="post-title">{{ $post->title }}</p>
