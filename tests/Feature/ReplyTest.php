@@ -32,6 +32,7 @@ class ReplyTest extends TestCase
             'category_id' => $category->id,
             'title' => '元のタイトル',
             'content' => '元の本文',
+            'published_at' => now(),
         ]);
     }
 
@@ -81,6 +82,7 @@ class ReplyTest extends TestCase
             'category_id' => $this->post->category_id,
             'title' => '別のタイトル',
             'content' => '別の本文',
+            'published_at' => now(),
         ]);
         $this->reply($this->other, '別ポストへのリプライ', $another);
 

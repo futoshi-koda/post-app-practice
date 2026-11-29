@@ -29,6 +29,7 @@ class PostContentLimitTest extends TestCase
             'category_id' => $this->category->id,
             'title' => '元のタイトル',
             'content' => '元の本文',
+            'published_at' => now(),
         ]);
     }
 

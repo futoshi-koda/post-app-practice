@@ -42,10 +42,11 @@ class PostEditedLabelTest extends TestCase
             'category_id' => $this->category->id,
             'title' => $title,
             'content' => '既存の本文',
+            'published_at' => now(),
         ]);
 
         $past = now()->subHour();
-        $post->forceFill(['created_at' => $past, 'updated_at' => $past])->save();
+        $post->forceFill(['created_at' => $past, 'updated_at' => $past, 'published_at' => $past])->save();
 
         return $post;
     }

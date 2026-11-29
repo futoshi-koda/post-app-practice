@@ -17,6 +17,11 @@
     .new-post-btn { background: #0F1419; color: #fff; border: 1px solid #0F1419; padding: 0.38rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
     .new-post-btn:hover { background: #272C30; }
     .new-post-btn:focus-visible { outline: 2px solid #E8792B; outline-offset: 2px; }
+    .title-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .draft-link { background: #FFFFFF; color: #0F1419; border: 1px solid #D3D9DE; padding: 0.38rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .draft-link:hover { background: #F7F8F9; }
+    .draft-link:focus-visible { outline: 2px solid #E8792B; outline-offset: 2px; }
+    .post-head .draft-badge { color: #8A5714; background: #FFF3DC; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.7rem; font-weight: 700; }
     .post { display: flex; gap: 0.75rem; padding: 0.9rem 1rem; border-bottom: 1px solid #EFF1F4; }
     .post:hover { background: #F7F8F9; }
     .avatar { width: 44px; height: 44px; border-radius: 999px; flex-shrink: 0; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }

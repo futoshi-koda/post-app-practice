@@ -63,9 +63,10 @@
                 <div class="form-group">
                     <label for="category_id">トピック</label>
                     <select id="category_id" name="category_id" required>
-                        @unless ($post->exists)
+                        {{-- 新規作成と、トピック未選択の下書きでは「選択してください」を出す --}}
+                        @if (! $post->exists || $post->category_id === null)
                             <option value="">選択してください</option>
-                        @endunless
+                        @endif
                         @foreach ($categories as $category)
                             <option value="{{ $category->id }}" @selected(old('category_id', $post->category_id) == $category->id)>{{ $category->name }}</option>
                         @endforeach
@@ -107,6 +108,11 @@
 
                 <div class="actions">
                     <button type="submit" class="btn btn-primary">更新</button>
+                    {{-- 下書き保存は、新規作成と下書きの編集だけ（公開済みのポストは下書きに戻せない）。
+                         formnovalidate: 空のままでも保存できるよう、ブラウザの required チェックを通さない --}}
+                    @if (! $post->exists || $post->isDraft())
+                        <button type="submit" name="action" value="draft" formnovalidate class="btn btn-secondary">下書き保存</button>
+                    @endif
                     <a href="{{ route('posts.index') }}" class="btn btn-secondary">キャンセル</a>
                 </div>
             </form>

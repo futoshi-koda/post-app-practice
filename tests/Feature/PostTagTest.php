@@ -67,10 +67,11 @@ class PostTagTest extends TestCase
             'category_id' => $this->category->id,
             'title' => $title,
             'content' => '既存の本文',
+            'published_at' => now(),
         ]);
 
         $at = $createdAt ?? now()->subHour();
-        $post->forceFill(['created_at' => $at, 'updated_at' => $at])->save();
+        $post->forceFill(['created_at' => $at, 'updated_at' => $at, 'published_at' => $at])->save();
         $post->tags()->sync(array_map(fn (Tag $tag) => $tag->id, $tags));
 
         return $post;

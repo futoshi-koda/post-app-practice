@@ -23,7 +23,10 @@
             </div>
             <div class="page-title page-title-bar">
                 <span>ホーム</span>
-                <a href="{{ route('posts.create') }}" class="new-post-btn">ポストする</a>
+                <span class="title-actions">
+                    <a href="{{ route('posts.drafts') }}" class="draft-link">下書き</a>
+                    <a href="{{ route('posts.create') }}" class="new-post-btn">ポストする</a>
+                </span>
             </div>
         </header>
 
@@ -54,7 +57,7 @@
                         <div class="post-body">
                             <div class="post-head">
                                 <span class="name">{{ $post->user->name }}</span>
-                                <a href="{{ route('posts.show', $post) }}" class="time">{{ $post->created_at->format('n月j日 H:i') }}</a>
+                                <a href="{{ route('posts.show', $post) }}" class="time">{{ $post->published_at->format('n月j日 H:i') }}</a>
                                 @if($post->isEdited())
                                     <span class="edited">編集済み</span>
                                 @endif
