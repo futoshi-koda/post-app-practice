@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\Reply;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -87,6 +88,8 @@ class DatabaseSeeder extends Seeder
             22 => ['発見', 'おすすめ'],
         ];
 
+        $postsByTitle = [];
+
         foreach ($posts as $index => [$user, $category, $title, $content, $hoursAgo]) {
             $post = Post::create([
                 'user_id' => $user->id,
@@ -102,6 +105,31 @@ class DatabaseSeeder extends Seeder
             $post->tags()->attach(
                 collect($postTags[$index] ?? [])->map(fn ($name) => $tags[$name]->id)->all()
             );
+
+            $postsByTitle[$title] = $post;
+        }
+
+        // リプライ（検索で返信の本文・返信者名を試せるように 6 件。docs/post-search.md）。
+        // [返信先のポストのタイトル, 返信した人, 本文, 返信先の公開から何分後か]
+        $replies = [
+            ['N+1にはまった', $daichi, 'with() は本当に助かる。うちも Eager Loading で直したよ', 30],
+            ['N+1にはまった', $mio, 'Eager Loading、最初は呪文に見えたな', 90],
+            ['バリデーションの置き場所', $kento, '画面が増える前に切り出す派です。あとから直すのは大変だったよ', 45],
+            ['今日の失敗', $akari, '私は .env を直し忘れて 30 分悩んだことあるよ…', 20],
+            ['深夜のラーメン', $yui, '明日の自分に任せる派です', 15],
+            ['ポリシーを書いた', $haruka, 'Policy にまとめると読みやすいよね', 60],
+        ];
+
+        foreach ($replies as [$postTitle, $user, $content, $minutesAfter]) {
+            $post = $postsByTitle[$postTitle];
+            $at = $post->published_at->copy()->addMinutes($minutesAfter);
+
+            // created_at は fillable ではないので、forceFill で入れる
+            (new Reply([
+                'user_id' => $user->id,
+                'post_id' => $post->id,
+                'content' => $content,
+            ]))->forceFill(['created_at' => $at, 'updated_at' => $at])->save();
         }
 
         // 下書き（書いた本人だけが見られる）。練習用の 2 アカウントに 3 件ずつ:
