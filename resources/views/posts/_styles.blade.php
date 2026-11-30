@@ -55,3 +55,21 @@
     .post-tag { color: #1D6FD1; font-size: 0.85rem; font-weight: 600; }
     .post-tag:hover { text-decoration: underline; text-underline-offset: 3px; }
     .empty { color: #5B6570; text-align: center; padding: 3.5rem 1rem; }
+    /* 検索フォーム（タイムライン上部。折りたたまず常に出す） */
+    .search-form { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.8rem 1rem; border-bottom: 1px solid #EFF1F4; background: #FBFBFC; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .search-row .search-field { flex: 1 1 8.5rem; }
+    .search-field { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+    .search-label { font-size: 0.74rem; font-weight: 700; color: #5B6570; padding: 0; }
+    .search-field input, .search-field select { width: 100%; border: 1px solid #D3D9DE; border-radius: 8px; padding: 0.42rem 0.6rem; font-size: 0.86rem; font-family: inherit; color: #0F1419; background: #FFFFFF; }
+    .search-field input:focus-visible, .search-field select:focus-visible { outline: 2px solid #E8792B; outline-offset: 1px; }
+    .search-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; border: none; padding: 0; min-width: 0; }
+    .search-tags .search-label { margin-right: 0.2rem; }
+    .search-tag { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.84rem; font-weight: 600; color: #1D6FD1; cursor: pointer; }
+    .search-tag input { accent-color: #0F1419; }
+    .search-errors { list-style: none; border: 1px solid #F3C4BD; background: #FDEEEC; color: #B3261E; border-radius: 8px; padding: 0.5rem 0.8rem; font-size: 0.84rem; line-height: 1.6; }
+    .search-actions { display: flex; justify-content: flex-end; }
+    .search-btn { background: #0F1419; color: #fff; border: 1px solid #0F1419; padding: 0.38rem 1.3rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .search-btn:hover { background: #272C30; }
+    .search-btn:focus-visible { outline: 2px solid #E8792B; outline-offset: 2px; }
+    .search-count { padding: 0.55rem 1rem; font-size: 0.82rem; font-weight: 700; color: #5B6570; border-bottom: 1px solid #EFF1F4; }
